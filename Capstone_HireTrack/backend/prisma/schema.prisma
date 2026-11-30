@@ -18,6 +18,7 @@ enum JobType {
   FULL_TIME
   CONTRACT
   REMOTE
+  FREELANCE
 }
 
 enum Stage {

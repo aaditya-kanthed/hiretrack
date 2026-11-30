@@ -140,7 +140,7 @@ function renderTabs() {
   document.getElementById('tabs').innerHTML = ['open', 'closed']
     .map(
       (t) =>
-        `<button type="button" data-tab="${t}" class="rounded-lg px-4 py-2 text-sm font-semibold transition ${
+        `<button type="button" data-tab="${t}" class="rounded px-4 py-2 text-sm font-semibold transition ${
           tab === t
             ? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-200 dark:bg-night-700 dark:text-white dark:ring-night-500'
             : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-white'

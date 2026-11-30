@@ -21,47 +21,28 @@ document.getElementById('statusFilter').innerHTML += Object.entries(STATUS_LABEL
   .join('');
 
 // ---------- Stats ----------
-function statCard(label, value, iconName, colors) {
-  return `<div class="card flex items-center gap-4">
-      <span class="grid size-12 place-items-center rounded-xl ${colors}">${icon(iconName, 'size-6')}</span>
-      <div><p class="muted">${label}</p><p class="text-2xl font-bold text-stone-900 dark:text-white">${value}</p></div>
+// Plain number tiles: a small label and the count (no decorative icons)
+function statCard(label, value) {
+  return `<div class="card py-4">
+      <p class="font-mono text-[11px] tracking-wider text-stone-500 uppercase dark:text-stone-400">${label}</p>
+      <p class="mt-1 text-3xl font-semibold text-stone-900 tabular-nums dark:text-white">${value}</p>
     </div>`;
 }
 
 async function loadStats() {
   const s = await api('/candidates/stats');
   document.getElementById('stats').innerHTML = [
-    statCard(
-      'Total candidates',
-      s.total,
-      'users',
-      'bg-brand-100 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300',
-    ),
-    statCard(
-      'In progress',
-      s.byStatus.IN_PROGRESS + s.byStatus.PROFILING_COMPLETED,
-      'clock',
-      'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300',
-    ),
-    statCard(
-      'Selected',
-      s.byStatus.SELECTED,
-      'check',
-      'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300',
-    ),
-    statCard(
-      'Rejected',
-      s.byStatus.REJECTED,
-      'x',
-      'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300',
-    ),
+    statCard('Total candidates', s.total),
+    statCard('In progress', s.byStatus.IN_PROGRESS + s.byStatus.PROFILING_COMPLETED),
+    statCard('Selected', s.byStatus.SELECTED),
+    statCard('Rejected', s.byStatus.REJECTED),
   ].join('');
 
   const max = Math.max(1, ...Object.values(s.byStage));
   document.getElementById('pipeline').innerHTML = STAGES.map(
     (
       stage,
-    ) => `<button type="button" data-stage="${stage}" class="group rounded-xl border border-stone-200 p-4 text-left transition hover:border-brand-400 hover:shadow-md dark:border-night-600">
+    ) => `<button type="button" data-stage="${stage}" class="group rounded-md border border-stone-200 p-4 text-left transition hover:border-brand-400 hover:shadow-md dark:border-night-600">
         <p class="text-xs font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400">${STAGE_LABELS[stage]}</p>
         <p class="mt-1 text-2xl font-bold text-stone-900 dark:text-white">${s.byStage[stage]}</p>
         <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-stone-100 dark:bg-night-700">
@@ -118,7 +99,7 @@ async function loadCandidates() {
   query.set('page', page);
   query.set('size', PAGE_SIZE);
   const rows = document.getElementById('rows');
-  rows.innerHTML = `<tr><td colspan="6"><div class="h-24 animate-pulse rounded-lg bg-stone-100 dark:bg-night-700"></div></td></tr>`;
+  rows.innerHTML = `<tr><td colspan="6"><div class="h-24 animate-pulse rounded bg-stone-100 dark:bg-night-700"></div></td></tr>`;
   try {
     const { items, total } = await api(`/candidates?${query}`);
     rows.innerHTML = items.length

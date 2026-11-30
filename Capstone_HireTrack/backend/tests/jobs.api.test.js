@@ -63,6 +63,23 @@ test('POST /api/jobs as HR creates the job', async () => {
   expect(prisma.job.create).toHaveBeenCalledWith({ data: { ...validJob, createdById: 1 } });
 });
 
+test('POST /api/jobs accepts a Freelance job and rejects an unknown job type', async () => {
+  const freelance = { ...validJob, jobType: 'FREELANCE' };
+  prisma.job.create.mockResolvedValue({ id: 11, ...freelance });
+  const ok = await request(app)
+    .post('/api/jobs')
+    .set('Authorization', `Bearer ${tokenFor('HR')}`)
+    .send(freelance);
+  expect(ok.status).toBe(201);
+
+  const bad = await request(app)
+    .post('/api/jobs')
+    .set('Authorization', `Bearer ${tokenFor('HR')}`)
+    .send({ ...validJob, jobType: 'PART_TIME' });
+  expect(bad.status).toBe(400);
+  expect(bad.body.details.jobType).toBeDefined();
+});
+
 test('GET /api/jobs/999 returns 404 when not found', async () => {
   prisma.job.findUnique.mockResolvedValue(null);
   const res = await request(app).get('/api/jobs/999');

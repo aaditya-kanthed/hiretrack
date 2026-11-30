@@ -109,10 +109,20 @@ const NAV_FOR_ROLE = {
   PUBLIC: [['index.html', 'Open jobs', 'briefcase']],
 };
 
+// HireTrack mark: the five interview stages as points on one rising track
+function logoMark(cls = 'h-5 w-7') {
+  return `<svg class="${cls}" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+      <path d="M2 17 L8 13.5 L14 10 L20 6.5 L26 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+      <circle cx="2" cy="17" r="1.8" fill="currentColor"/><circle cx="8" cy="13.5" r="1.8" fill="currentColor"/>
+      <circle cx="14" cy="10" r="1.8" fill="currentColor"/><circle cx="20" cy="6.5" r="1.8" fill="currentColor"/>
+      <circle cx="26" cy="3" r="2.6" fill="currentColor"/>
+    </svg>`;
+}
+
 function brandHtml() {
-  return `<a href="index.html" class="flex items-center gap-2 font-bold text-stone-900 dark:text-white">
-      <span class="grid size-9 place-items-center rounded-xl bg-brand-600 text-white">${icon('logo', 'size-5')}</span>
-      <span class="text-lg">Hire<span class="text-brand-600 dark:text-brand-400">Track</span></span>
+  return `<a href="index.html" class="flex items-center gap-2 text-stone-900 dark:text-white">
+      <span class="text-brand-600 dark:text-brand-400">${logoMark()}</span>
+      <span class="text-lg font-semibold tracking-tight">HireTrack</span>
     </a>`;
 }
 
@@ -201,7 +211,7 @@ function toast(message, type = 'success') {
   }[type];
   const el = document.createElement('div');
   el.className =
-    'pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-xl border border-stone-200 bg-white p-4 text-sm shadow-lg dark:border-night-500 dark:bg-night-700';
+    'pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-md border border-stone-200 bg-white p-4 text-sm shadow-lg dark:border-night-500 dark:bg-night-700';
   el.innerHTML = `<span class="${styles[0]}">${icon(styles[1])}</span><p class="flex-1 font-medium">${esc(message)}</p>`;
   box.appendChild(el);
   setTimeout(() => {
@@ -331,9 +341,9 @@ function stars(rating) {
 }
 
 function emptyState(iconName, title, text = '', actionHtml = '') {
-  return `<div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-stone-200 px-6 py-14 text-center dark:border-night-600">
-      <span class="grid size-12 place-items-center rounded-full bg-stone-100 text-stone-400 dark:bg-night-700">${icon(iconName, 'size-6')}</span>
-      <h3 class="mt-4 font-semibold text-stone-900 dark:text-white">${title}</h3>
+  return `<div class="flex flex-col items-center justify-center rounded-md border border-dashed border-stone-300 px-6 py-12 text-center dark:border-night-600">
+      <span class="text-stone-400 dark:text-stone-500">${icon(iconName, 'size-6')}</span>
+      <h3 class="mt-3 font-semibold text-stone-900 dark:text-white">${title}</h3>
       ${text ? `<p class="muted mt-1 max-w-sm">${text}</p>` : ''}
       ${actionHtml ? `<div class="mt-5">${actionHtml}</div>` : ''}
     </div>`;
@@ -370,7 +380,7 @@ function stageStepper(stage, status) {
       : done
         ? `<span class="${base} bg-emerald-500 text-white">${icon('check', 'size-4')}</span>`
         : active
-          ? `<span class="${base} bg-brand-600 text-white ring-4 ring-brand-500/25 shadow-md shadow-brand-500/30">${i + 1}</span>`
+          ? `<span class="${base} bg-brand-600 text-white ring-4 ring-brand-500/20">${i + 1}</span>`
           : `<span class="${base} border-2 border-stone-200 bg-white text-stone-400 dark:border-night-500 dark:bg-night-800">${i + 1}</span>`;
     const labelColor =
       active || rejectedHere
@@ -393,25 +403,25 @@ function stageStepper(stage, status) {
 
 // Left side of the login / register / set-password pages
 function renderAuthAside() {
-  const points = [
-    ['clipboard', 'Track every round', 'See your stage and interview schedule at any time.'],
-    ['calendar', 'Never miss an interview', 'Get an email as soon as an interview is booked.'],
-    ['users', 'Built for teams', 'HR, interview panels and candidates work in one place.'],
+  const stages = [
+    ['Profiling', 'You fill in your details and upload a resume.'],
+    ['Screening', 'HR reviews your profile.'],
+    ['L1 Technical', 'First technical interview with the panel.'],
+    ['L2 Technical', 'Second technical interview.'],
+    ['HR Round', 'Final discussion and decision.'],
   ];
   document.getElementById('authAside').innerHTML = `
     <div class="hidden bg-brand-700 p-12 text-white lg:flex lg:flex-col lg:justify-between dark:bg-brand-900">
-      <a href="index.html" class="flex items-center gap-2 text-lg font-bold">
-        <span class="grid size-9 place-items-center rounded-xl bg-white/15">${icon('logo')}</span> HireTrack
-      </a>
+      <a href="index.html" class="flex items-center gap-2 text-lg font-semibold">${logoMark()} HireTrack</a>
       <div>
-        <h2 class="text-3xl leading-tight font-bold">From application to offer, all in one place.</h2>
-        <ul class="mt-8 space-y-5">${points
+        <h2 class="text-2xl leading-snug font-semibold">Every application goes through five stages.</h2>
+        <ol class="mt-8 space-y-4 border-l border-white/25 pl-6">${stages
           .map(
-            ([ic, title, text]) => `<li class="flex gap-4">
-              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15">${icon(ic)}</span>
-              <div><p class="font-semibold">${title}</p><p class="text-sm text-brand-100">${text}</p></div></li>`,
+            ([title, text], i) => `<li class="relative">
+              <span class="absolute -left-[1.85rem] top-0.5 grid size-3 place-items-center rounded-full bg-white"></span>
+              <p class="font-medium">${i + 1}. ${title}</p><p class="text-sm text-brand-100">${text}</p></li>`,
           )
-          .join('')}</ul>
+          .join('')}</ol>
       </div>
       <p class="text-sm text-brand-200">Interview Process Tracking System</p>
     </div>`;

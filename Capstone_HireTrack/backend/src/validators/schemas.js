@@ -39,7 +39,7 @@ const jobSchema = z
     minSalary: z.number().int().min(0),
     maxSalary: z.number().int().min(0),
     location: z.string().trim().min(2).max(100),
-    jobType: z.enum(['FULL_TIME', 'CONTRACT', 'REMOTE']),
+    jobType: z.enum(['FULL_TIME', 'CONTRACT', 'REMOTE', 'FREELANCE']),
   })
   .refine((d) => d.minExperience <= d.maxExperience, {
     message: 'Min experience cannot be more than max',

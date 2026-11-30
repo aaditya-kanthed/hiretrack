@@ -27,14 +27,14 @@ function statusBanner(status) {
       'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200',
   }[type];
   const ic = { info: 'info', success: 'check', error: 'info' }[type];
-  return `<div class="flex items-start gap-3 rounded-xl border p-4 text-sm font-medium ${style}">${icon(ic)}<p>${text}</p></div>`;
+  return `<div class="flex items-start gap-3 rounded-md border p-4 text-sm font-medium ${style}">${icon(ic)}<p>${text}</p></div>`;
 }
 
 function interviewCard(i) {
   const upcoming = new Date(i.scheduledAt) > new Date();
   const panel = i.panels.map((p) => esc(p.panel.fullName)).join(', ');
-  return `<div class="flex gap-4 rounded-xl border border-stone-200 p-4 dark:border-night-600">
-      <div class="grid w-16 shrink-0 place-items-center rounded-lg bg-brand-50 py-2 text-center dark:bg-brand-500/10">
+  return `<div class="flex gap-4 rounded-md border border-stone-200 p-4 dark:border-night-600">
+      <div class="grid w-16 shrink-0 place-items-center rounded bg-brand-50 py-2 text-center dark:bg-brand-500/10">
         <span class="text-xs font-semibold text-brand-600 uppercase dark:text-brand-300">${new Date(i.scheduledAt).toLocaleString('en-IN', { month: 'short' })}</span>
         <span class="text-2xl font-bold text-stone-900 dark:text-white">${new Date(i.scheduledAt).getDate()}</span>
       </div>
@@ -53,7 +53,7 @@ function interviewCard(i) {
 function render(c) {
   const u = c.user;
   content.innerHTML = `
-    ${pageHeader(`Hi ${esc(u.fullName.split(' ')[0])} 👋`, 'Here is where your application stands.')}
+    ${pageHeader('Your application', `${esc(u.fullName)}, here is where your application stands.`)}
     <div class="grid gap-6 lg:grid-cols-3">
       <div class="space-y-6 lg:col-span-2">
         <section class="card">
@@ -110,7 +110,7 @@ api('/candidates/me')
   .then(render)
   .catch((err) => {
     content.innerHTML =
-      pageHeader(`Hi ${esc(user.fullName.split(' ')[0])} 👋`) +
+      pageHeader('Your application') +
       emptyState(
         'briefcase',
         "You haven't applied yet",

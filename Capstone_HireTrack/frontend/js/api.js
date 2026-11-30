@@ -15,7 +15,7 @@ const STATUS_LABELS = {
   SELECTED: 'Selected',
   REJECTED: 'Rejected',
 };
-const JOB_TYPES = { FULL_TIME: 'Full-time', CONTRACT: 'Contract', REMOTE: 'Remote' };
+const JOB_TYPES = { FULL_TIME: 'Full-time', CONTRACT: 'Contract', REMOTE: 'Remote', FREELANCE: 'Freelance' };
 const SOURCES = {
   LINKEDIN: 'LinkedIn',
   NAUKRI: 'Naukri',

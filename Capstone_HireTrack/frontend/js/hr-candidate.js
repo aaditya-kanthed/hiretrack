@@ -20,7 +20,7 @@ const detail = (label, value) => `<div>
   </div>`;
 
 function feedbackCard(f) {
-  return `<div class="rounded-xl border border-stone-200 bg-stone-50 p-4 dark:border-night-600 dark:bg-night-700/40">
+  return `<div class="rounded-md border border-stone-200 bg-stone-50 p-4 dark:border-night-600 dark:bg-night-700/40">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">${avatar(f.panel.fullName, 'size-7 text-[10px]')}<span class="font-semibold">${esc(f.panel.fullName)}</span></div>
         <div class="flex items-center gap-3">${stars(f.rating)} ${resultBadge(f.result)}</div>
@@ -46,7 +46,7 @@ function interviewCard(i) {
         </div>
         ${pending > 0 ? `<span class="badge badge-amber">${pending} feedback pending</span>` : '<span class="badge badge-green">Feedback complete</span>'}
       </div>
-      <p class="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-200"><b>Focus areas:</b> ${esc(i.focusAreas)}</p>
+      <p class="mt-3 rounded bg-brand-50 px-3 py-2 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-200"><b>Focus areas:</b> ${esc(i.focusAreas)}</p>
       ${i.meetingLink ? `<div class="mt-3 flex flex-wrap items-center gap-2">${meetButton(i.meetingLink)}<span class="muted break-all">${esc(i.meetingLink)}</span></div>` : ''}
       <div class="mt-4 space-y-3">${i.feedbacks.map(feedbackCard).join('')}</div>
     </div>`;
@@ -54,7 +54,7 @@ function interviewCard(i) {
 
 function actionsHtml(c) {
   if (c.status === 'SELECTED' || c.status === 'REJECTED') {
-    return `<div class="rounded-xl border p-4 text-sm ${c.status === 'SELECTED' ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'}">
+    return `<div class="rounded-md border p-4 text-sm ${c.status === 'SELECTED' ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'}">
         <p class="font-semibold">Final decision: ${STATUS_LABELS[c.status]}</p>
         <p class="mt-1">${esc(c.finalComments)}</p></div>`;
   }
@@ -145,7 +145,7 @@ function renderSideForms(c) {
           .map(
             (
               p,
-            ) => `<label class="flex cursor-pointer items-center gap-3 rounded-lg border border-stone-200 p-3 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:border-night-500 dark:has-[:checked]:bg-brand-500/10">
+            ) => `<label class="flex cursor-pointer items-center gap-3 rounded border border-stone-200 p-3 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:border-night-500 dark:has-[:checked]:bg-brand-500/10">
               <input type="checkbox" name="panelIds" value="${p.id}" class="size-4 accent-brand-600" />
               ${avatar(p.fullName, 'size-8 text-xs')}
               <span class="text-sm"><span class="block font-medium">${esc(p.fullName)}</span><span class="text-xs text-stone-500 dark:text-stone-400">${esc(p.designation)}, ${esc(p.organization)}</span></span>
