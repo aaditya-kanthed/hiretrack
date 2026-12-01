@@ -46,7 +46,7 @@ function interviewCard(i) {
         </div>
         ${pending > 0 ? `<span class="badge badge-amber">${pending} feedback pending</span>` : '<span class="badge badge-green">Feedback complete</span>'}
       </div>
-      <p class="mt-3 rounded bg-brand-50 px-3 py-2 text-sm text-brand-800 dark:bg-brand-500/10 dark:text-brand-200"><b>Focus areas:</b> ${esc(i.focusAreas)}</p>
+      <p class="mt-3 border-l-2 border-brand-600 pl-3 text-sm text-stone-700 dark:border-brand-400 dark:text-stone-300"><b>Focus areas:</b> ${esc(i.focusAreas)}</p>
       ${i.meetingLink ? `<div class="mt-3 flex flex-wrap items-center gap-2">${meetButton(i.meetingLink)}<span class="muted break-all">${esc(i.meetingLink)}</span></div>` : ''}
       <div class="mt-4 space-y-3">${i.feedbacks.map(feedbackCard).join('')}</div>
     </div>`;

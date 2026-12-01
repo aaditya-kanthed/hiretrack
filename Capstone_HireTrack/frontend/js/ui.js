@@ -132,8 +132,8 @@ function renderNavbar() {
   const links = NAV_FOR_ROLE[user?.role] || NAV_FOR_ROLE.PUBLIC;
   const linkHtml = links
     .map(
-      ([href, label, ic]) =>
-        `<a href="${href}" class="nav-link ${href === page ? 'active' : ''}">${icon(ic, 'size-4')}${label}</a>`,
+      ([href, label]) =>
+        `<a href="${href}" class="nav-link ${href === page ? 'active' : ''}">${label}</a>`,
     )
     .join('');
 
@@ -362,43 +362,35 @@ function skeleton(lines = 3) {
 // 5 equal columns, so circle centres sit at 10%, 30%, 50%, 70% and 90% of the width.
 function stageStepper(stage, status) {
   const current = STAGES.indexOf(stage);
-  const last = STAGES.length - 1;
   const finished = status === 'SELECTED';
   const rejected = status === 'REJECTED';
-  const filledSteps = finished ? last : current;
-  const fillPercent = (filledSteps / last) * 80; // track runs from 10% to 90%
-  const fillColor = rejected ? 'bg-rose-400' : 'bg-emerald-500';
 
+  // One flat bar per stage: dark = done, brand = current, red = stopped, light = not reached
   const steps = STAGES.map((s, i) => {
     const done = i < current || (finished && i === current);
-    const rejectedHere = rejected && i === current;
-    const active = i === current && !done && !rejectedHere;
-    const base =
-      'relative z-10 grid size-9 place-items-center rounded-full text-sm font-bold transition';
-    const dot = rejectedHere
-      ? `<span class="${base} bg-rose-600 text-white ring-4 ring-rose-500/20">${icon('x', 'size-4')}</span>`
+    const stoppedHere = rejected && i === current;
+    const active = i === current && !done && !stoppedHere;
+    const bar = stoppedHere
+      ? 'bg-rose-500'
       : done
-        ? `<span class="${base} bg-emerald-500 text-white">${icon('check', 'size-4')}</span>`
+        ? 'bg-stone-800 dark:bg-stone-200'
         : active
-          ? `<span class="${base} bg-brand-600 text-white ring-4 ring-brand-500/20">${i + 1}</span>`
-          : `<span class="${base} border-2 border-stone-200 bg-white text-stone-400 dark:border-night-500 dark:bg-night-800">${i + 1}</span>`;
-    const labelColor =
-      active || rejectedHere
-        ? 'font-semibold text-stone-900 dark:text-white'
-        : done
-          ? 'text-emerald-700 dark:text-emerald-400'
-          : 'text-stone-400 dark:text-stone-500';
-    const note = active ? 'Current' : rejectedHere ? 'Stopped here' : done ? 'Done' : '';
-    return `<li class="flex flex-col items-center gap-2 px-1 text-center">${dot}
-        <span class="text-[11px] leading-tight sm:text-xs ${labelColor}">${STAGE_LABELS[s]}</span>
-        <span class="h-3 text-[10px] uppercase tracking-wide text-stone-400 dark:text-stone-500">${note}</span></li>`;
+          ? 'bg-brand-600 dark:bg-brand-400'
+          : 'bg-stone-200 dark:bg-night-600';
+    const note = active ? 'Current' : stoppedHere ? 'Stopped' : done ? 'Done' : '';
+    const text = active || stoppedHere
+      ? 'font-semibold text-stone-900 dark:text-white'
+      : done
+        ? 'text-stone-700 dark:text-stone-300'
+        : 'text-stone-400 dark:text-stone-500';
+    return `<li class="min-w-0">
+        <div class="h-1.5 ${bar}"></div>
+        <p class="mt-2 font-mono text-[10px] tracking-wider text-stone-400 uppercase dark:text-stone-500">0${i + 1} ${note ? '· ' + note : ''}</p>
+        <p class="mt-0.5 truncate text-xs sm:text-sm ${text}">${STAGE_LABELS[s]}</p>
+      </li>`;
   }).join('');
 
-  return `<div class="relative" role="group" aria-label="Interview pipeline: ${STAGE_LABELS[stage]}, ${STATUS_LABELS[status] || ''}">
-      <div class="absolute top-[1.0625rem] right-[10%] left-[10%] h-1 rounded-full bg-stone-200 dark:bg-night-700"></div>
-      <div class="absolute top-[1.0625rem] left-[10%] h-1 rounded-full ${fillColor} transition-all duration-700" style="width:${fillPercent}%"></div>
-      <ol class="relative grid grid-cols-5">${steps}</ol>
-    </div>`;
+  return `<ol class="grid grid-cols-5 gap-1.5" aria-label="Interview pipeline: ${STAGE_LABELS[stage]}, ${STATUS_LABELS[status] || ''}">${steps}</ol>`;
 }
 
 // Left side of the login / register / set-password pages
@@ -411,19 +403,19 @@ function renderAuthAside() {
     ['HR Round', 'Final discussion and decision.'],
   ];
   document.getElementById('authAside').innerHTML = `
-    <div class="hidden bg-brand-700 p-12 text-white lg:flex lg:flex-col lg:justify-between dark:bg-brand-900">
-      <a href="index.html" class="flex items-center gap-2 text-lg font-semibold">${logoMark()} HireTrack</a>
+    <div class="hidden border-r border-stone-200 bg-white p-12 text-stone-800 lg:flex lg:flex-col lg:justify-between dark:border-night-600 dark:bg-night-800 dark:text-stone-200">
+      <a href="index.html" class="flex items-center gap-2 text-lg font-semibold"><span class="text-brand-600 dark:text-brand-400">${logoMark()}</span> HireTrack</a>
       <div>
         <h2 class="text-2xl leading-snug font-semibold">Every application goes through five stages.</h2>
-        <ol class="mt-8 space-y-4 border-l border-white/25 pl-6">${stages
+        <ol class="mt-8 space-y-4 border-l border-stone-200 pl-6 dark:border-night-600">${stages
           .map(
             ([title, text], i) => `<li class="relative">
-              <span class="absolute -left-[1.85rem] top-0.5 grid size-3 place-items-center rounded-full bg-white"></span>
-              <p class="font-medium">${i + 1}. ${title}</p><p class="text-sm text-brand-100">${text}</p></li>`,
+              <span class="absolute top-1.5 -left-[1.8rem] size-2 bg-brand-600 dark:bg-brand-400"></span>
+              <p class="font-medium">${i + 1}. ${title}</p><p class="text-sm text-stone-500 dark:text-stone-400">${text}</p></li>`,
           )
           .join('')}</ol>
       </div>
-      <p class="text-sm text-brand-200">Interview Process Tracking System</p>
+      <p class="font-mono text-xs tracking-wider text-stone-400 uppercase">Interview Process Tracking System</p>
     </div>`;
   document.getElementById('authTop').innerHTML = `
     <div class="flex items-center justify-between">

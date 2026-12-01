@@ -87,7 +87,7 @@ function interviewCard(i) {
         </div>
         <button class="btn btn-secondary btn-sm" data-resume="${c.id}">${icon('document', 'size-4')} Resume</button>
       </div>
-      <div class="mt-4 rounded bg-brand-50 px-4 py-3 text-sm text-brand-900 dark:bg-brand-500/10 dark:text-brand-100"><b>Focus areas:</b> ${esc(i.focusAreas)}</div>
+      <div class="mt-4 border-l-2 border-brand-600 pl-3 text-sm text-stone-700 dark:border-brand-400 dark:text-stone-300"><b>Focus areas:</b> ${esc(i.focusAreas)}</div>
       ${i.meetingLink ? `<div class="mt-3">${meetButton(i.meetingLink)}</div>` : ''}
       <details class="group mt-4">
         <summary class="flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400">
@@ -114,11 +114,11 @@ function render() {
   ]
     .map(
       ([key, label, count]) =>
-        `<button type="button" data-tab="${key}" class="rounded px-4 py-2 text-sm font-semibold transition ${
+        `<button type="button" data-tab="${key}" class="px-3 py-2 text-sm font-medium transition ${
           tab === key
-            ? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-200 dark:bg-night-700 dark:text-white dark:ring-night-500'
+            ? 'text-stone-900 shadow-[inset_0_-2px_0_var(--color-brand-600)] dark:text-white dark:shadow-[inset_0_-2px_0_var(--color-brand-400)]'
             : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-white'
-        }">${label} <span class="ml-1 rounded-full bg-stone-100 px-2 py-0.5 text-xs dark:bg-night-600">${count}</span></button>`,
+        }">${label} <span class="ml-1 font-mono text-xs text-stone-400">${count}</span></button>`,
     )
     .join('');
   const list = tab === 'pending' ? pending : done;
@@ -126,8 +126,8 @@ function render() {
     ? list.map(interviewCard).join('')
     : emptyState(
         'clipboard',
-        tab === 'pending' ? 'All caught up!' : 'No completed interviews yet',
-        tab === 'pending' ? 'You have no interviews waiting for feedback.' : '',
+        tab === 'pending' ? 'No interviews waiting for feedback' : 'No completed interviews yet',
+        tab === 'pending' ? 'New interviews appear here when HR assigns you.' : '',
       );
 }
 
